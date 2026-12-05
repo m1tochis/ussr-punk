@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZARYA-7 // NIGHT CITY DOSSIER</title>
+<meta name="description" content="ZARYA-7 — a fictional cyberpunk megacity. Districts, chrome, factions and the people the corporations forgot. Jack in." />
+<meta name="theme-color" content="#05060a" />
+<meta property="og:title" content="ZARYA-7 // NIGHT CITY DOSSIER" />
+<meta property="og:description" content="The city doesn't sleep. It just changes owners." />
+<meta property="og:image" content="assets/img/hero-city.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305060a'/%3E%3Cpath d='M6 6h20v20H6z' fill='none' stroke='%23fcee0a' stroke-width='2'/%3E%3Cpath d='M11 21V11h10' fill='none' stroke='%23fcee0a' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="preload" href="assets/fonts/rajdhani-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/img/hero-city.jpg" as="image" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ======================= BOOT SEQUENCE ======================= -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot__inner">
+    <div class="boot__brand">ZARYA<span>//</span>7</div>
+    <div class="boot__log" id="bootLog"></div>
+    <div class="boot__bar"><i id="bootBar"></i></div>
+    <div class="boot__meta"><span id="bootPct">00%</span><span>NIGHT CITY OS v2.0.77</span></div>
+  </div>
+  <div class="boot__skip">CLICK TO SKIP</div>
+</div>
+
+<!-- ======================= GLOBAL OVERLAYS ======================= -->
+<div class="fx-noise" aria-hidden="true"></div>
+<div class="fx-scan" aria-hidden="true"></div>
+<div class="fx-vignette" aria-hidden="true"></div>
+<div class="fx-glitchbar" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
+
+<!-- ======================= CURSOR HUD ======================= -->
+<div class="cursor-hud" id="cursorHud" aria-hidden="true"><span></span><span></span><span></span><span></span><b>+</b></div>
+
+<!-- ======================= HEADER ======================= -->
+<header class="site-head" id="siteHead">
+  <a class="brand" href="#home" aria-label="Zarya-7 home">
+    <svg class="brand__glyph" viewBox="0 0 40 40" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="37" height="37" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M11 30V12h15l-15 9h16" fill="none" stroke="currentColor" stroke-width="2.6"/>
+    </svg>
+    <span class="brand__word">ZARYA<i>//</i>7</span>
+    <span class="brand__sub">NIGHT CITY AUTHORITY</span>
+  </a>
+
+  <nav class="nav" id="nav" aria-label="Primary">
+    <a href="#districts" data-nav><em>01</em>DISTRICTS</a>
+    <a href="#chrome" data-nav><em>02</em>CHROME</a>
+    <a href="#factions" data-nav><em>03</em>FACTIONS</a>
+    <a href="#dossier" data-nav><em>04</em>DOSSIER</a>
+    <a href="#contact" data-nav><em>05</em>TRANSMIT</a>
+  </nav>
+
+  <div class="head-right">
+    <div class="netstat" id="netstat"><i></i><span>NET: LINKED</span></div>
+    <div class="clock" id="clock">00:00:00</div>
+    <button class="icon-btn" id="soundBtn" aria-pressed="false" aria-label="Toggle ambient audio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM17 8c1.3 1 2 2.4 2 4s-.7 3-2 4M19.5 5c2.2 1.8 3.5 4.3 3.5 7s-1.3 5.2-3.5 7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      <span class="icon-btn__slash"></span>
+    </button>
+    <a href="#contact" class="btn btn--sm btn--solid">JACK IN</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="home">
+  <div class="hero__media">
+    <div class="hero__img" id="heroImg"></div>
+    <div class="hero__grade"></div>
+    <div class="hero__grid"></div>
+    <div class="hero__scanbeam"></div>
+  </div>
+
+  <div class="hero__rail hero__rail--l" aria-hidden="true">
+    <span>51°26'12"N</span><span>30°31'08"E</span><span>SECTOR-07</span><span>AIR 0.41</span>
+  </div>
+  <div class="hero__rail hero__rail--r" aria-hidden="true">
+    <span>RAIN 96%</span><span>TRAFFIC 88%</span><span>THREAT LV.4</span><span>NET 21ms</span>
+  </div>
+
+  <div class="hero__content">
+    <div class="hero__eyebrow"><i></i> NIGHT CITY OPERATING SYSTEM <span>//</span> v2.0.77</div>
+    <h1 class="hero__title glitch" data-text="ZARYA-7">ZARYA-7</h1>
+    <div class="hero__sub">
+      <span class="hero__sub-l">МЕГАПОЛИС / MEGACITY</span>
+      <span class="hero__divider"></span>
+      <span class="hero__sub-r" id="typer"></span>
+    </div>
+    <p class="hero__lede">
+      Eighteen million people. One sky. Zero exits. The city doesn't sleep — it just
+      changes owners. Everything below is public record, until somebody buys the record.
+    </p>
+    <div class="hero__cta">
+      <a href="#districts" class="btn btn--solid btn--lg">
+        <span>ENTER THE CITY</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </a>
+      <button class="btn btn--ghost btn--lg" id="trailerBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+        <span>WATCH FEED</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hero__stats" id="heroStats">
+    <div class="stat"><b data-count="18400000" data-suffix="" data-format="compact">18.4M</b><span>POPULATION</span></div>
+    <div class="stat"><b data-count="94" data-suffix="%">94%</b><span>CORPO CONTROL</span></div>
+    <div class="stat"><b data-count="3" data-suffix="">03</b><span>NIGHTS W/O RAIN</span></div>
+    <div class="stat"><b class="glitch" data-text="ACTIVE">ACTIVE</b><span>GANG WAR</span></div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
+</section>
+
+<!-- ======================= TICKER ======================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track" id="tickerTrack">
+    <span><b>BREAKING</b> OSNOVA board denies link to District 9 blackout ·</span>
+    <span><b>WEATHER</b> Acid rain advisory until 04:00, sectors 4–11 ·</span>
+    <span><b>WANTED</b> "SPECTRE" — 40k eddies, dead or uploaded ·</span>
+    <span><b>MARKET</b> Chrome index +7.2%, trauma team premiums at all-time high ·</span>
+    <span><b>SIGNAL</b> Ghost transmission detected on 87.7 ·</span>
+  </div>
+</div>
+
+<!-- ======================= DOSSIER / MANIFESTO ======================= -->
+<section class="section" id="manifesto">
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <div class="sect-tag"><i></i>FILE 00 — ORIENTATION</div>
+      <h2 class="sect-title">A city built on <span class="hl">borrowed</span> light</h2>
+      <p class="sect-sub">ZARYA-7 rose from a dead industrial belt in eleven years. It has never had a
+        government that lasted longer than the rain.</p>
+    </div>
+
+    <div class="manifesto">
+      <div class="manifesto__copy reveal">
+        <p class="lead">
+          They call it <b>the warm city</b> — because the reactors never cooled and the ads never
+          turned off. Three corporations hold the grid. Two of them deny it. The third
+          <span class="mark">owns the word "deny."</span>
+        </p>
+        <p>
+          Below the transit lines, in the sublevels where the light is yellow and the water
+          tastes of copper, eighteen million people make a life out of borrowed parts. A
+          second-hand arm. A pirated spine. A friend's memory, edited to make room.
+        </p>
+        <p>
+          This dossier is what the city looks like from the inside. No sponsors. No
+          permissions. Read it before somebody buys it back.
+        </p>
+        <div class="manifesto__badges">
+          <span>UNOFFICIAL</span><span>UNSPONSORED</span><span>UNINSURED</span>
+        </div>
+      </div>
+
+      <aside class="dataslab reveal" aria-label="City status readout">
+        <div class="dataslab__head">
+          <span>CITY STATUS</span><em>LIVE</em>
+        </div>
+        <div class="meter-row">
+          <div class="meter-label"><span>CORPO DOMINANCE</span><b>94%</b></div>
+          <div class="meter"><i style="--v:94%"></i></div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-label"><span>SIGNAL SURVEILLANCE</span><b>61%</b></div>
+          <div class="meter"><i style="--v:61%"></i></div>
+        </div>
+        <div class="meter-row" data-danger>
+          <div class="meter-label"><span>CIVIL DISORDER</span><b>77%</b></div>
+          <div class="meter"><i style="--v:77%"></i></div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-label"><span>WATER QUALITY</span><b>32%</b></div>
+          <div class="meter"><i style="--v:32%"></i></div>
+        </div>
+        <div class="dataslab__grid">
+          <div><span>SECTORS</span><b>11</b></div>
+          <div><span>ACTIVE GANGS</span><b>27</b></div>
+          <div><span>EDDIES / DAY</span><b>2.4M</b></div>
+          <div><span>AVG. LIFESPAN</span><b>58y</b></div>
+        </div>
+        <div class="dataslab__foot">
+          <span class="pulse"></span> UPDATED 00:00:07 AGO <span class="blink">_</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DISTRICTS ======================= -->
+<section class="section section--tight" id="districts">
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <div class="sect-tag"><i></i>FILE 01 — TERRITORY</div>
+      <h2 class="sect-title">The <span class="hl">districts</span></h2>
+      <p class="sect-sub">Eleven sectors, four you can walk. Each one has its own weather, its own
+        price, and its own way of killing you. Tap a sector to open the file.</p>
+    </div>
+
+    <div class="districts" id="districtGrid">
+      <button class="d-card d-card--wide reveal" data-district="neon-tokmak" style="--img:url('../assets/img/district-street.jpg')">
+        <span class="d-card__bg"></span>
+        <span class="d-card__top"><em>SEC-04</em><em class="lv lv--3">THREAT 3</em></span>
+        <span class="d-card__body">
+          <span class="d-card__idx">/01</span>
+          <span class="d-card__name">NEON&nbsp;TOKMAK</span>
+          <span class="d-card__desc">Street market, night shift, no curfew. Everything is for sale twice.</span>
+        </span>
+        <span class="d-card__open">OPEN FILE →</span>
+      </button>
+
+      <button class="d-card reveal" data-district="kombinat" style="--img:url('../assets/img/district-corp.jpg')">
+        <span class="d-card__bg"></span>
+        <span class="d-card__top"><em>SEC-09</em><em class="lv lv--5">THREAT 5</em></span>
+        <span class="d-card__body">
+          <span class="d-card__idx">/02</span>
+          <span class="d-card__name">KOMBINAT&nbsp;9</span>
+          <span class="d-card__desc">The corporate stack. You do not work here. You are processed here.</span>
+        </span>
+        <span class="d-card__open">OPEN FILE →</span>
+      </button>
+
+      <button class="d-card reveal" data-district="badlands" style="--img:url('../assets/img/district-badlands.jpg')">
+        <span class="d-card__bg"></span>
+        <span class="d-card__top"><em>SEC-00</em><em class="lv lv--2">THREAT 2</em></span>
+        <span class="d-card__body">
+          <span class="d-card__idx">/03</span>
+          <span class="d-card__name">THE&nbsp;VOID</span>
+          <span class="d-card__desc">Roads out, none of them lead anywhere. The sun is illegal here too.</span>
+        </span>
+        <span class="d-card__open">OPEN FILE →</span>
+      </button>
+
+      <button class="d-card reveal" data-district="chrome-ward" style="--img:url('../assets/img/ripperdoc.jpg')">
+        <span class="d-card__bg"></span>
+        <span class="d-card__top"><em>SEC-07</em><em class="lv lv--4">THREAT 4</em></span>
+        <span class="d-card__body">
+          <span class="d-card__idx">/04</span>
+          <span class="d-card__name">CHROME&nbsp;WARD</span>
+          <span class="d-card__desc">Ripperdocs, recovery beds, and a queue that never gets shorter.</span>
+        </span>
+        <span class="d-card__open">OPEN FILE →</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CHROME / AUGMENTS ======================= -->
+<section class="section chrome" id="chrome">
+  <div class="chrome__bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="chrome__grid">
+      <div class="chrome__media reveal">
+        <div class="chrome__frame">
+          <div class="chrome__img" style="background-image:url('assets/img/ripperdoc.jpg')"></div>
+          <span class="crosshair" aria-hidden="true"></span>
+          <div class="chrome__tag"><i></i>CLINIC // SUBLEVEL 3</div>
+          <div class="chrome__readout">
+            <span>SUBJECT: <b>YOU</b></span>
+            <span>ANAESTHETIC: <b>NONE</b></span>
+            <span>REPAYMENT: <b>NEGOTIABLE</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chrome__panel reveal">
+        <div class="sect-tag"><i></i>FILE 02 — CHROME</div>
+        <h2 class="sect-title">Upgrade until the<br><span class="hl">mirror</span> gets nervous</h2>
+        <p class="sect-sub">Select implants to build a loadout. Your rig tracks the cost — go past
+          85% and the city stops calling you by your name.</p>
+
+        <div class="aug-list" id="augList">
+          <button class="aug" data-load="24" data-name="KIROSHI OPTICS MK.4">
+            <span class="aug__box"></span>
+            <span class="aug__txt"><b>KIROSHI OPTICS MK.4</b><small>Thermal / low-light / threat trace</small></span>
+            <span class="aug__cost">+24</span>
+          </button>
+          <button class="aug" data-load="31" data-name="SPINE — GORILLA ARMS">
+            <span class="aug__box"></span>
+            <span class="aug__txt"><b>SPINE — GORILLA ARMS</b><small>Hydraulic forearm, 800 kg crush</small></span>
+            <span class="aug__cost">+31</span>
+          </button>
+          <button class="aug" data-load="18" data-name="DERMAL WEAVE">
+            <span class="aug__box"></span>
+            <span class="aug__txt"><b>DERMAL WEAVE</b><small>Subdermal armor, ballistics rated</small></span>
+            <span class="aug__cost">+18</span>
+          </button>
+          <button class="aug" data-load="27" data-name="NEURAL LINK — GHOST">
+            <span class="aug__box"></span>
+            <span class="aug__txt"><b>NEURAL LINK — GHOST</b><small>Sandevistan-class reflex bridge</small></span>
+            <span class="aug__cost">+27</span>
+          </button>
+          <button class="aug" data-load="12" data-name="SYNTHETIC LUNGS">
+            <span class="aug__box"></span>
+            <span class="aug__txt"><b>SYNTHETIC LUNGS</b><small>Smog filter, 4h submersion</small></span>
+            <span class="aug__cost">+12</span>
+          </button>
+        </div>
+
+        <div class="loadout">
+          <div class="loadout__head"><span>CYBERWARE LOAD</span><b id="loadPct">0%</b></div>
+          <div class="loadout__bar"><i id="loadBar"></i><s class="loadout__limit"></s></div>
+          <div class="loadout__status" id="loadStatus">STATUS: BASELINE HUMAN</div>
+          <div class="loadout__list" id="loadList"><span class="muted">No implants installed.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FACTIONS ======================= -->
+<section class="section" id="factions">
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <div class="sect-tag"><i></i>FILE 03 — POWER</div>
+      <h2 class="sect-title">Who actually <span class="hl">runs</span> this place</h2>
+      <p class="sect-sub">Three names on every door. None of them on the lease.</p>
+    </div>
+
+    <div class="factions">
+      <article class="faction faction--corp reveal">
+        <div class="faction__top"><span class="faction__glyph">◈</span><span class="faction__code">FR-01</span></div>
+        <h3>OSNOVA<br>HOLDINGS</h3>
+        <p>Owns the reactors, the police contract, and the only hospital with working elevators.
+          Their logo is three squares and a threat.</p>
+        <ul>
+          <li><span>INFLUENCE</span><b>94%</b></li>
+          <li><span>MILITARY</span><b>CORP-SEC</b></li>
+          <li><span>DISPOSITION</span><b class="bad">HOSTILE</b></li>
+        </ul>
+        <span class="faction__arm">RECRUITMENT: CLOSED</span>
+      </article>
+
+      <article class="faction faction--gang reveal">
+        <div class="faction__top"><span class="faction__glyph">✶</span><span class="faction__code">FR-02</span></div>
+        <h3>THE<br>KOLLEKTIV</h3>
+        <p>Thirty-two crews under one flag they don't agree on. They run the markets, the
+          meds, and the only honest rumour mill in the city.</p>
+        <ul>
+          <li><span>INFLUENCE</span><b>52%</b></li>
+          <li><span>MILITARY</span><b>IMPROVISED</b></li>
+          <li><span>DISPOSITION</span><b class="warn">VOLATILE</b></li>
+        </ul>
+        <span class="faction__arm">RECRUITMENT: ALL CREWS</span>
+      </article>
+
+      <article class="faction faction--net reveal">
+        <div class="faction__top"><span class="faction__glyph">◍</span><span class="faction__code">FR-03</span></div>
+        <h3>SIGNAL<br>// 7</h3>
+        <p>Nobody has met them. They have met everybody. Signal-7 owns the air between
+          the buildings and they charge rent in secrets.</p>
+        <ul>
+          <li><span>INFLUENCE</span><b>???</b></li>
+          <li><span>MILITARY</span><b>NETRUNNERS</b></li>
+          <li><span>DISPOSITION</span><b class="warn">UNKNOWN</b></li>
+        </ul>
+        <span class="faction__arm">RECRUITMENT: INVITATION ONLY</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DOSSIER / KEY ART ======================= -->
+<section class="dossier" id="dossier">
+  <div class="dossier__bg" aria-hidden="true"></div>
+  <div class="dossier__grade" aria-hidden="true"></div>
+  <div class="wrap dossier__inner">
+    <div class="dossier__left reveal">
+      <div class="sect-tag sect-tag--dark"><i></i>FILE 04 — SUBJECT</div>
+      <h2 class="dossier__name glitch" data-text="SPECTRE">SPECTRE</h2>
+      <div class="dossier__role">MERCENARY &nbsp;/&nbsp; EX-CORP &nbsp;/&nbsp; UNFILED</div>
+      <p class="dossier__bio">
+        Forty-one confirmed jobs. Three employers who no longer exist. She takes work
+        from the people the contracts forget, and she has never once been photographed
+        by a camera she didn't plant herself.
+      </p>
+      <div class="dossier__quotes">
+        <blockquote>“The city is a debt. I'm just collecting.”</blockquote>
+      </div>
+      <div class="dossier__actions">
+        <button class="btn btn--solid btn--lg" data-open-file="spectre"><span>FULL DOSSIER</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <button class="btn btn--ghost btn--lg" id="trailerBtn2"><span>WATCH FEED</span></button>
+      </div>
+    </div>
+
+    <div class="dossier__right reveal">
+      <div class="dossier__card">
+        <div class="dossier__portrait" style="background-image:url('assets/img/character-cyberpsycho.jpg')"></div>
+        <div class="dossier__hud">
+          <div><span>ID</span><b>Z7-0X-0001</b></div>
+          <div><span>THREAT</span><b class="bad">EXTREME</b></div>
+          <div><span>CHROME</span><b>71%</b></div>
+          <div><span>BOUNTY</span><b>40,000 Ǝ</b></div>
+        </div>
+        <div class="dossier__barcode" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CONTACT / TRANSMIT ======================= -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="contact__grid">
+      <div class="contact__aside reveal">
+        <div class="sect-tag"><i></i>FILE 05 — TRANSMIT</div>
+        <h2 class="sect-title">Open a <span class="hl">dead drop</span></h2>
+        <p class="sect-sub">The line is not secure. It is, however, monitored by people who
+          owe us favours. Say what you need. We'll say what it costs.</p>
+
+        <ul class="contact__facts">
+          <li><span>CHANNEL</span><b>87.7 FM // ENCRYPTED</b></li>
+          <li><span>NODE</span><b>Z7-SUBNET-09</b></li>
+          <li><span>RESPONSE</span><b>12–48 HOURS</b></li>
+          <li><span>CURRENCY</span><b>EDDIES / FAVOURS / CHROME</b></li>
+        </ul>
+
+        <div class="contact__warn">
+          <span class="pulse"></span> DO NOT TRANSMIT YOUR REAL NAME
+        </div>
+      </div>
+
+      <form class="terminal reveal" id="transmitForm" novalidate>
+        <div class="terminal__bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <em>secure_shell — z7@node09</em>
+        </div>
+        <div class="terminal__body" id="termBody">
+          <p class="term-line"><span class="c-dim"># establishing handshake…</span></p>
+          <p class="term-line"><span class="c-ok">OK</span> tunnel open · 256-bit · rotating</p>
+          <p class="term-line"><span class="c-dim"># awaiting payload</span></p>
+        </div>
+        <div class="terminal__form">
+          <label>
+            <span>HANDLE</span>
+            <input type="text" name="handle" id="fHandle" placeholder="e.g. nightjar" autocomplete="off" required />
+          </label>
+          <label>
+            <span>CHANNEL</span>
+            <input type="text" name="channel" id="fChannel" placeholder="how we reach you" autocomplete="off" />
+          </label>
+          <label class="full">
+            <span>PAYLOAD</span>
+            <textarea name="payload" id="fPayload" rows="3" placeholder="What do you need? Who do we ask?" required></textarea>
+          </label>
+          <div class="terminal__submit">
+            <button type="submit" class="btn btn--solid">TRANSMIT
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h14M11 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+            <span class="terminal__hint">ENTER TO SEND · ESC TO WIPE</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <div class="brand__word">ZARYA<i>//</i>7</div>
+        <p>A fictional megacity. A real aesthetic. Built as a design concept — no corporations
+          were harmed, though several were invented.</p>
+        <div class="foot__social">
+          <a href="#home" aria-label="Feed">FEED</a>
+          <a href="#home" aria-label="Net">NET</a>
+          <a href="#home" aria-label="Relay">RELAY</a>
+          <a href="#home" aria-label="Wire">WIRE</a>
+        </div>
+      </div>
+      <div class="foot__col">
+        <h4>SECTORS</h4>
+        <a href="#districts">Neon Tokmak</a><a href="#districts">Kombinat 9</a>
+        <a href="#districts">The Void</a><a href="#districts">Chrome Ward</a>
+      </div>
+      <div class="foot__col">
+        <h4>ARCHIVE</h4>
+        <a href="#chrome">Chrome index</a><a href="#factions">Faction files</a>
+        <a href="#dossier">Subject dossier</a><a href="#manifesto">City status</a>
+      </div>
+      <div class="foot__col foot__feed">
+        <h4>INTERCEPT</h4>
+        <p class="mono">Subscribe to the wire. One transmission per week. No tracking, no
+          sponsors, no exceptions.</p>
+        <form class="feed-form" id="feedForm">
+          <input type="email" placeholder="you@node.zz" aria-label="Email" required />
+          <button type="submit" class="btn btn--solid btn--sm">LINK</button>
+        </form>
+        <div class="feed-msg" id="feedMsg" role="status"></div>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© 2077 ZARYA-7 // ALL SIGNALS RESERVED</span>
+      <span class="mono">FAN-MADE DESIGN CONCEPT · NOT AFFILIATED WITH CD PROJEKT RED</span>
+      <span><a href="#home">LEGAL</a> · <a href="#home">TERMS</a> · <a href="#home">PRIVACY</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ======================= MODAL: DISTRICT / SUBJECT ======================= -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel">
+    <button class="modal__close" data-close aria-label="Close">✕</button>
+    <div class="modal__media" id="modalMedia"></div>
+    <div class="modal__body">
+      <div class="modal__meta">
+        <span id="modalCode">SEC-00</span>
+        <span id="modalThreat" class="lv lv--3">THREAT 3</span>
+      </div>
+      <h3 id="modalTitle">DISTRICT</h3>
+      <p class="modal__desc" id="modalDesc"></p>
+      <div class="modal__stats" id="modalStats"></div>
+      <div class="modal__foot"><span class="mono" id="modalNote"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= MODAL: FEED / TRAILER ======================= -->
+<div class="modal modal--feed" id="feedModal" role="dialog" aria-modal="true" aria-label="City feed" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="feed">
+    <button class="modal__close" data-close aria-label="Close">✕</button>
+    <div class="feed__screen">
+      <canvas id="feedCanvas" width="1280" height="720"></canvas>
+      <div class="feed__hud" aria-hidden="true">
+        <span class="feed__rec"><i></i> REC</span>
+        <span>CAM 09 — ZARYA-7 / SKYLINE</span>
+        <span id="feedTime">00:00:00</span>
+      </div>
+      <div class="feed__hud feed__hud--b" aria-hidden="true">
+        <span>SIGNAL 87%</span><span>ISO 6400</span><span>RAIN</span>
+      </div>
+      <div class="feed__caption" id="feedCaption"></div>
+      <div class="feed__lines" aria-hidden="true"></div>
+    </div>
+    <div class="feed__foot">
+      <span class="mono">LIVE FEED // NO AUDIO CHANNEL</span>
+      <button class="btn btn--sm btn--ghost" id="feedStop">STOP FEED</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="pulse"></span><span id="toastMsg"></span></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
